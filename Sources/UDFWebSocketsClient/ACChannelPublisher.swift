@@ -132,12 +132,7 @@ public struct ACChannelPublisher<Mapper: ACCChannelOutputMapping>: Publisher {
         func cancel() {
             isCancelled = true
 
-            do {
-                try channel?.unsubscribe()
-                subscriber?.receive(completion: .finished)
-            } catch {
-                subscriber?.receive(completion: .failure(error))
-            }
+            try? channel?.unsubscribe()
 
             subscriber = nil
             channel = nil
